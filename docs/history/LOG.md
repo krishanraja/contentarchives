@@ -10,6 +10,12 @@ duplicate: `docs/rescues/` holds one dated record per source, and
 This log records what the steward did to the documentation and when.
 
 
+## 2026-11-29
+
+- re-stamped NOW.md (`as_of`); no non-steward commit since `b15bd18`. No document moved.
+- re-dated the "Waiting on Krish" lines to 2026-11-29 (audit rule `old_dated_claims`) after checking the digest: no product commit in range, so each is unchanged.
+- left: audit warning `north_star_check` (check dated 2026-10-27); only a session that re-reads the North Star can re-date it, and the steward never writes `holds`.
+
 ## 2026-11-27
 
 - re-stamped NOW.md (`as_of`); no non-steward commit since `b15bd18`. No document moved.
