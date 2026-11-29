@@ -42,6 +42,13 @@ CLOUD_RUN_FIELDS = (
     "spent_usd", "seconds", "errors",
     "capture_window_total", "capture_within_7d", "capture_share_pct",
 )
+# The counters cloud_enrich keeps in a collections.Counter (self.c). A Counter
+# key never incremented is left out of dict(self.c), so on a quiet night the
+# receipt has no "added" key at all. Once the receipt is read, a missing one of
+# these is a real 0. personal_listed is set only when a Personal folder is
+# configured and the capture_* trio is not written yet, so those stay
+# "not in receipt" when absent.
+COUNTER_FIELDS = ("listed", "added", "held", "replaced", "duplicates")
 NOT_CHECKED = "not checked"
 NOT_IN_RECEIPT = "not in receipt"
 
@@ -111,7 +118,13 @@ def cloud_run(env=None, fetch=None) -> dict:
     out = {"status": "read",
            "date": at if len(at) == 10 and at[4] == "-" and at[7] == "-" else NOT_IN_RECEIPT}
     for name in CLOUD_RUN_FIELDS:
-        v = counts.get(name) if isinstance(counts, dict) else None
+        if not isinstance(counts, dict):
+            out[name] = NOT_IN_RECEIPT
+            continue
+        if name in COUNTER_FIELDS and name not in counts:
+            out[name] = 0               # a Counter key never incremented: a read zero
+            continue
+        v = counts.get(name)
         ok = isinstance(v, (int, float)) and not isinstance(v, bool)
         out[name] = v if ok else NOT_IN_RECEIPT
     return out
