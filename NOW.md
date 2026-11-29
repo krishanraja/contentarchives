@@ -36,6 +36,7 @@ Objection it answers: "AI agents will quietly wreck our data." Here is the recor
 
 Lifecycle: building.
 
+- the North Star now names what it serves above it (the Serves line Krish approved on 2026-11-29), so the auditor's vision check can trace its number to the Ikigai or the priority ladder. (2026-11-29)
 - Documentation brought up to date with the code: README now says what the repository does for Krish and its place in his second brain, and indexes the North Star, capture routes, learnings register and harness context; em dashes taken out of the living docs (README, ARCHITECTURE, PRODUCT, ORGANISING, MACHINE-HYGIENE, the machine-hygiene README); 68 decorative banner comment lines across 22 code files reduced to plain comments, with no change to behaviour. Every documented python command and flag resolves; the remaining unresolved paths are runtime files on the library machine, scripts kept outside the repository, other repositories' paths and dated history. (2026-11-29)
 - tools/track.py now reads the nightly writer's newest drive-sync receipt into STATE.json as cloud_run (numbers only, "not checked" without the ARCHIVES_ pair, never zeros), pinned by tests/test_track_cloud_run.py; docs/CAPTURE.md sets out how a new capture is meant to reach the Personal folder, every route proposed. (2026-11-29)
 - **New people sign in to the family app on their own, and it is live** (`92edf98`, `web/lib/access.ts`): an email brings a link and a code, and only Krish's 'no' stops someone.
@@ -55,7 +56,7 @@ Lifecycle: building.
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-11-29): Krish adds a "Serves:" line to docs/NORTH_STAR.md in his own words, so the auditor's vision check can trace the number to the Ikigai.
+- Next (2026-11-29): none from this change.
 - Waiting on Krish (as of 2026-11-29, no product commit since 2026-10-27, so unchanged from the 2026-10-29 record): reload Home and check the three pinned faces (Krish, Jyoti, Bhasker); migration `0022` is applied live.
 - Waiting on Krish (as of 2026-11-29, no product commit since 2026-10-27, so unchanged from the 2026-10-29 record): sign in once from a fresh address to confirm the link email arrives.
 - Waiting on Krish (as of 2026-11-29, no product commit since 2026-10-27, so unchanged from the 2026-10-29 record): `gcloud auth login --enable-gdrive-access`, then emptying Drive's trash (about 31 GB, still counted against quota) and the server-side `verify_drive_md5.py --refresh`. Needs a human at the keyboard.
