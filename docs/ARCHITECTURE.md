@@ -36,7 +36,7 @@ Three tiers, each with one job:
         └────────────────────────────┘
 ```
 
-**`D:` — the ultimate local endpoint.** Everything converges here. `PhotoLibrary/`
+**`D:`: the ultimate local endpoint.** Everything converges here. `PhotoLibrary/`
 holds personal media organised by date; `ContentProduction/` holds work output
 (podcasts, interviews, published video) and is deliberately outside the library
 ontology; `Archive/` holds everything else worth keeping, filed by what it is rather
@@ -53,7 +53,7 @@ has happened, see the status note above):
    valve. Working files a session needs another session to see go here.
 2. *Then:* once `D:` had been audited in full, `H:` became the cloud mirror of `D:`.
    **Not before.** Mirroring an unaudited library propagates its mistakes, and a
-   sync is not a backup — deletions and corruption replicate.
+   sync is not a backup: deletions and corruption replicate.
 
 **`G:`** is a separate, smaller cloud account. Used for small-file messaging between
 machines. Not a storage tier.
@@ -62,7 +62,7 @@ machines. Not a storage tier.
 
 `Get-PSDrive H:` reports the free space of the **local cache volume**, not the cloud
 quota. Both mounts echo `C:`'s figure, which is off by more than an order of
-magnitude and in the wrong direction — it makes a 2 TB destination look like it has
+magnitude and in the wrong direction: it makes a 2 TB destination look like it has
 a hundred gigabytes. Capacity for these mounts comes from the account, not the
 filesystem.
 
@@ -104,7 +104,7 @@ cloud's API. Neither answer is available from the mounted filesystem.** Sampling
 few files through the API confirms presence and size; it is not content proof, since
 hashing the cloud copy means downloading it again.
 
-This matters most at exactly the moment it is easiest to skip — deciding a source is
+This matters most at exactly the moment it is easiest to skip: deciding a source is
 safe to erase. See [LEARNINGS.md](LEARNINGS.md) rule 25.
 
 ---
@@ -121,7 +121,7 @@ safe to erase. See [LEARNINGS.md](LEARNINGS.md) rule 25.
 - **Audit** before mirroring: segmentation correct, `NoDate` reviewed, origins
   verified, nothing personal misfiled as work or vice versa.
 - **Mirror** only after the audit. Back up `PhotoLibrary/` and `ContentProduction/`
-  and nothing else — hardlinked content would otherwise upload twice.
+  and nothing else: hardlinked content would otherwise upload twice.
 - **Quarantine** personal from communal family material, in batches selected by
   *origin folder*. This is why the origin map exists.
 
@@ -129,7 +129,7 @@ safe to erase. See [LEARNINGS.md](LEARNINGS.md) rule 25.
 
 ## Canon: how sessions share state
 
-**Never describe project state from memory.** It has been wrong repeatedly — a
+**Never describe project state from memory.** It has been wrong repeatedly: a
 narrated summary drifts from reality within minutes, and the drift is invisible.
 
 State is *derived from artefacts*, then committed:
@@ -163,7 +163,7 @@ for the rules and the dated session records. This section is the underlying disc
 
 ### Protocol for finishing a session
 
-Commit state even if the work is incomplete — especially then. A half-finished
+Commit state even if the work is incomplete: especially then. A half-finished
 ingest with an accurate checkpoint is recoverable; one with a stale record is not.
 
 If something was learned the hard way, add it to `LEARNINGS.md` with the incident
@@ -175,7 +175,7 @@ that produced it. The incident is the part that makes the rule stick.
 
 The origin map exists so a batch can be chosen by *where it came from*. That is the
 only practical way to separate personal material from communal family content across
-59,000 files — nobody sorts them one at a time.
+59,000 files: nobody sorts them one at a time.
 
 This repo is public, so it carries the folder-level view only:
 
@@ -192,17 +192,17 @@ file, every run. Batches stay distinguishable without naming anyone.
 **The tripwire is the real safeguard.** `tools/publish_state.py` scans the *redacted*
 output for anything still resembling identity, medical or financial material, and
 refuses to write anything at all if it finds a hit. Its first run earned its keep: it
-caught that the per-file map leaks through **filenames**, not just folder names —
+caught that the per-file map leaks through **filenames**, not just folder names:
 passport, OCI and spouse-visa scans name themselves. That is why the per-file map is
 not published.
 
 New sources will bring new names. The tripwire turns that from a silent leak into a
-failed run. **If it fires, add the term to the key — never weaken the pattern.**
+failed run. **If it fires, add the term to the key: never weaken the pattern.**
 
 ### A finding worth acting on (2026-09-06)
 
 The same scan flagged **34 files in the library whose own filenames describe identity
-or financial documents** — passports, OCI cards, visas, birth certificates. They were
+or financial documents**: passports, OCI cards, visas, birth certificates. They were
 swept in from `Downloads` and `Documents` folders alongside genuine photos. A photo
 library is the wrong home for them; they belong in the quarantine pass.
 
@@ -216,5 +216,5 @@ library is the wrong home for them; they belong in the quarantine pass.
 | Second machine | mounts `G:` and `H:` but has no `D:`. Surveyed and transferred its candidates via the shared drive. |
 
 Sessions on different machines cannot see each other's local disks. The shared cloud
-mounts are the only common ground — which is why staging goes through `H:` and
+mounts are the only common ground: which is why staging goes through `H:` and
 small-file messaging through `G:`.
